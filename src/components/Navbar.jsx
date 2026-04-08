@@ -1,16 +1,15 @@
-import { memo } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { logoutUser, selectCurrentUser } from "../store/slices/authSlice";
+import { logoutUser, selectCurrentUser } from "../authSlice.js";
 
-const Navbar = memo(function Navbar() {
+function Navbar() {
   const dispatch = useDispatch();
   const currentUser = useSelector(selectCurrentUser);
 
   return (
     <header className="navbar">
       <div>
-        <p className="eyebrow">Team Task Manager</p>
-        <h1>Shared Dashboard</h1>
+        <p className="eyebrow">TaskFlow</p>
+        <h1>Your Workspace</h1>
       </div>
 
       <div className="nav-actions">
@@ -28,6 +27,6 @@ const Navbar = memo(function Navbar() {
       </div>
     </header>
   );
-});
+}
 
 export default Navbar;

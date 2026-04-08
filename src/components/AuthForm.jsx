@@ -1,6 +1,6 @@
-import { memo, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import { selectIsAuthenticated } from "../store/slices/authSlice";
+import { selectIsAuthenticated } from "../authSlice.js";
 
 const initialValues = {
   name: "",
@@ -8,13 +8,7 @@ const initialValues = {
   password: "",
 };
 
-const AuthForm = memo(function AuthForm({
-  mode,
-  error,
-  onModeChange,
-  onSubmit,
-  onSuccess,
-}) {
+function AuthForm({ mode, error, onModeChange, onSubmit, onSuccess }) {
   const [formValues, setFormValues] = useState(initialValues);
   const isAuthenticated = useSelector(selectIsAuthenticated);
 
@@ -65,8 +59,8 @@ const AuthForm = memo(function AuthForm({
         <h2>{mode === "login" ? "Welcome back" : "Create your account"}</h2>
         <p>
           {mode === "login"
-            ? "Use the demo account: demo@teamflow.app / password123"
-            : "Your account will be stored locally for this project demo."}
+            ? "Use the starter account: alex@taskflow.app / password123"
+            : "Create an account to start organizing your tasks."}
         </p>
       </div>
 
@@ -113,11 +107,11 @@ const AuthForm = memo(function AuthForm({
         {error ? <p className="form-error">{error}</p> : null}
 
         <button className="primary-button" type="submit">
-          {mode === "login" ? "Login to Dashboard" : "Create Account"}
+          {mode === "login" ? "Sign In" : "Create Account"}
         </button>
       </form>
     </section>
   );
-});
+}
 
 export default AuthForm;

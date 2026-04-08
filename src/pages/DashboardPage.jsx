@@ -1,11 +1,11 @@
 import Navbar from "../components/Navbar";
-import TaskDashboard from "../components/TaskDashboard";
+import Dashboard from "../components/Dashboard";
 
 function DashboardPage() {
   return (
     <div className="dashboard-shell">
       <Navbar />
-      <TaskDashboard />
+      <Dashboard />
     </div>
   );
 }

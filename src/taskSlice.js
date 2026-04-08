@@ -2,24 +2,24 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const starterTasks = [
   {
-    id: "task-design-board",
-    title: "Set up the project board",
-    description: "Create the initial workflow for backlog, in progress, and done.",
+    id: "task-follow-up-client",
+    title: "Follow up on client feedback",
+    description: "Review the latest notes and confirm the next action items.",
     status: "Pending",
     dueDate: "",
-    ownerId: "user-demo",
-    ownerName: "Demo User",
+    ownerId: "user-alex",
+    ownerName: "Alex Morgan",
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
   },
   {
-    id: "task-review-pr",
-    title: "Review teammate pull request",
-    description: "Leave feedback on component structure and route protection.",
+    id: "task-send-weekly-update",
+    title: "Send weekly status update",
+    description: "Share completed work, current priorities, and any blockers.",
     status: "Completed",
     dueDate: "",
-    ownerId: "user-demo",
-    ownerName: "Demo User",
+    ownerId: "user-alex",
+    ownerName: "Alex Morgan",
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
   },
@@ -29,7 +29,7 @@ const initialState = {
   items: starterTasks,
 };
 
-const tasksSlice = createSlice({
+const taskSlice = createSlice({
   name: "tasks",
   initialState,
   reducers: {
@@ -59,8 +59,8 @@ const tasksSlice = createSlice({
   },
 });
 
-export const { addTask, updateTask, deleteTask } = tasksSlice.actions;
+export const { addTask, updateTask, deleteTask } = taskSlice.actions;
 
 export const selectTasks = (state) => state.tasks.items;
 
-export default tasksSlice.reducer;
+export default taskSlice.reducer;

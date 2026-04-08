@@ -1,6 +1,4 @@
-import { memo } from "react";
-
-const TaskItem = memo(function TaskItem({ task, onDelete, onEdit, onToggleStatus }) {
+function TaskItem({ task, onDelete, onEdit, onToggleStatus }) {
   return (
     <article className="task-card">
       <div className="task-top-row">
@@ -19,15 +17,15 @@ const TaskItem = memo(function TaskItem({ task, onDelete, onEdit, onToggleStatus
           className="ghost-button"
           onClick={() => onToggleStatus(task)}
         >
-          {task.status === "Completed" ? "Mark Pending" : "Mark Complete"}
+          {task.status === "Completed" ? "Mark as Pending" : "Mark as Completed"}
         </button>
       </div>
 
       {task.description ? <p className="task-description">{task.description}</p> : null}
 
       <div className="task-meta">
-        <span>Owner: {task.ownerName}</span>
-        <span>Due: {task.dueDate || "No due date"}</span>
+        <span>Assigned to: {task.ownerName}</span>
+        <span>Due date: {task.dueDate || "Not set"}</span>
       </div>
 
       <div className="button-row">
@@ -48,6 +46,6 @@ const TaskItem = memo(function TaskItem({ task, onDelete, onEdit, onToggleStatus
       </div>
     </article>
   );
-});
+}
 
 export default TaskItem;

@@ -3,7 +3,7 @@ import { useSelector } from "react-redux";
 import AuthPage from "./pages/AuthPage";
 import DashboardPage from "./pages/DashboardPage";
 import ProtectedRoute from "./components/ProtectedRoute";
-import { selectIsAuthenticated } from "./store/slices/authSlice";
+import { selectIsAuthenticated } from "./authSlice.js";
 
 function App() {
   const isAuthenticated = useSelector(selectIsAuthenticated);

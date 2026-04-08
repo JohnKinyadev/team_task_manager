@@ -4,9 +4,9 @@ const initialState = {
   currentUser: null,
   users: [
     {
-      id: "user-demo",
-      name: "Demo User",
-      email: "demo@teamflow.app",
+      id: "user-alex",
+      name: "Alex Morgan",
+      email: "alex@taskflow.app",
       password: "password123",
     },
   ],
@@ -45,21 +45,21 @@ const authSlice = createSlice({
     },
     loginUser: (state, action) => {
       const { email, password } = action.payload;
-      const foundUser = state.users.find(
-        (user) =>
-          user.email.toLowerCase() === email.toLowerCase() &&
-          user.password === password,
+      const user = state.users.find(
+        (item) =>
+          item.email.toLowerCase() === email.toLowerCase() &&
+          item.password === password,
       );
 
-      if (!foundUser) {
+      if (!user) {
         state.error = "Invalid email or password.";
         return;
       }
 
       state.currentUser = {
-        id: foundUser.id,
-        name: foundUser.name,
-        email: foundUser.email,
+        id: user.id,
+        name: user.name,
+        email: user.email,
       };
       state.error = null;
     },

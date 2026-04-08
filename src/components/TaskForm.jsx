@@ -35,8 +35,8 @@ function TaskForm({ task, onSubmit, onCancel }) {
     <section className="panel form-panel">
       <div className="panel-heading">
         <div>
-          <p className="eyebrow">{task ? "Edit Task" : "Create Task"}</p>
-          <h2>{task ? "Update task details" : "Add a new item to the board"}</h2>
+          <p className="eyebrow">{task ? "Edit Task" : "New Task"}</p>
+          <h2>{task ? "Update task details" : "Add a new task"}</h2>
         </div>
       </div>
 
@@ -48,7 +48,7 @@ function TaskForm({ task, onSubmit, onCancel }) {
             type="text"
             value={formValues.title}
             onChange={handleChange}
-            placeholder="Prepare sprint demo"
+            placeholder="Follow up on invoice"
             required
           />
         </label>
@@ -60,7 +60,7 @@ function TaskForm({ task, onSubmit, onCancel }) {
             rows="4"
             value={formValues.description}
             onChange={handleChange}
-            placeholder="Add any extra context for the team"
+            placeholder="Add notes, links, or any useful details"
           />
         </label>
 

@@ -7,7 +7,7 @@ import {
   loginUser,
   registerUser,
   selectAuthError,
-} from "../store/slices/authSlice";
+} from "../authSlice.js";
 
 function AuthPage() {
   const [mode, setMode] = useState("login");
@@ -38,16 +38,16 @@ function AuthPage() {
   return (
     <main className="auth-shell">
       <section className="hero-card">
-        <p className="eyebrow">Collaborative Workflows</p>
-        <h1>Keep every teammate aligned on the work that matters.</h1>
+        <p className="eyebrow">Stay Organized</p>
+        <h1>Manage your tasks in one simple workspace.</h1>
         <p className="hero-copy">
-          Sign in to manage shared tasks, track progress, and keep your team
-          moving from backlog to done.
+          Plan what needs attention, update progress quickly, and keep your
+          important work within reach.
         </p>
         <div className="hero-points">
-          <span>Protected dashboard</span>
-          <span>Redux-powered state</span>
-          <span>Persistent task storage</span>
+          <span>Create tasks in seconds</span>
+          <span>Track progress clearly</span>
+          <span>Pick up where you left off</span>
         </div>
       </section>
 

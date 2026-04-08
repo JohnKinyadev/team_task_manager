@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import TaskForm from "./TaskForm";
 import TaskList from "./TaskList";
@@ -7,8 +7,8 @@ import {
   deleteTask,
   selectTasks,
   updateTask,
-} from "../store/slices/tasksSlice";
-import { selectCurrentUser } from "../store/slices/authSlice";
+} from "../taskSlice.js";
+import { selectCurrentUser } from "../authSlice.js";
 
 function TaskDashboard() {
   const dispatch = useDispatch();
@@ -17,98 +17,78 @@ function TaskDashboard() {
   const [filter, setFilter] = useState("All");
   const [editingTaskId, setEditingTaskId] = useState(null);
 
-  const userTasks = useMemo(
-    () => tasks.filter((task) => task.ownerId === currentUser?.id),
-    [currentUser?.id, tasks],
-  );
+  const userTasks = tasks.filter((task) => task.ownerId === currentUser?.id);
 
-  const filteredTasks = useMemo(() => {
-    if (filter === "All") {
-      return userTasks;
-    }
+  const filteredTasks =
+    filter === "All"
+      ? userTasks
+      : userTasks.filter((task) => task.status === filter);
 
-    return userTasks.filter((task) => task.status === filter);
-  }, [filter, userTasks]);
-
-  const taskSummary = useMemo(
-    () => [
-      { label: "All Tasks", value: userTasks.length },
-      {
-        label: "Pending",
-        value: userTasks.filter((task) => task.status === "Pending").length,
-      },
-      {
-        label: "Completed",
-        value: userTasks.filter((task) => task.status === "Completed").length,
-      },
-    ],
-    [userTasks],
-  );
+  const taskSummary = [
+    { label: "All Tasks", value: userTasks.length },
+    {
+      label: "Pending",
+      value: userTasks.filter((task) => task.status === "Pending").length,
+    },
+    {
+      label: "Completed",
+      value: userTasks.filter((task) => task.status === "Completed").length,
+    },
+  ];
 
   const taskBeingEdited =
     userTasks.find((task) => task.id === editingTaskId) ?? null;
 
-  const handleCreateTask = useCallback(
-    (taskData) => {
-      dispatch(
-        addTask({
-          ...taskData,
-          ownerId: currentUser.id,
-          ownerName: currentUser.name,
-        }),
-      );
-    },
-    [currentUser.id, currentUser.name, dispatch],
-  );
+  function handleCreateTask(taskData) {
+    dispatch(
+      addTask({
+        ...taskData,
+        ownerId: currentUser.id,
+        ownerName: currentUser.name,
+      }),
+    );
+  }
 
-  const handleUpdateTask = useCallback(
-    (taskData) => {
-      if (!editingTaskId) {
-        return;
-      }
+  function handleUpdateTask(taskData) {
+    if (!editingTaskId) {
+      return;
+    }
 
-      dispatch(
-        updateTask({
-          id: editingTaskId,
-          changes: taskData,
-        }),
-      );
-      setEditingTaskId(null);
-    },
-    [dispatch, editingTaskId],
-  );
-
-  const handleDeleteTask = useCallback(
-    (taskId) => {
-      dispatch(deleteTask(taskId));
-      if (editingTaskId === taskId) {
-        setEditingTaskId(null);
-      }
-    },
-    [dispatch, editingTaskId],
-  );
-
-  const handleEditTask = useCallback((taskId) => {
-    setEditingTaskId(taskId);
-  }, []);
-
-  const handleStatusToggle = useCallback(
-    (task) => {
-      dispatch(
-        updateTask({
-          id: task.id,
-          changes: {
-            status: task.status === "Completed" ? "Pending" : "Completed",
-          },
-        }),
-      );
-    },
-    [dispatch],
-  );
-
-  const handleCancelEdit = useCallback(() => {
+    dispatch(
+      updateTask({
+        id: editingTaskId,
+        changes: taskData,
+      }),
+    );
     setEditingTaskId(null);
-  }, []);
+  }
+
+  function handleDeleteTask(taskId) {
+    dispatch(deleteTask(taskId));
+
+    if (editingTaskId === taskId) {
+      setEditingTaskId(null);
+    }
+  }
+
+  function handleEditTask(taskId) {
+    setEditingTaskId(taskId);
+  }
+
+  function handleStatusToggle(task) {
+    dispatch(
+      updateTask({
+        id: task.id,
+        changes: {
+          status: task.status === "Completed" ? "Pending" : "Completed",
+        },
+      }),
+    );
+  }
+
+  function handleCancelEdit() {
+    setEditingTaskId(null);
+  }
 
   return (
     <main className="dashboard-grid">
@@ -116,7 +96,7 @@ function TaskDashboard() {
         <div className="panel-heading">
           <div>
             <p className="eyebrow">Overview</p>
-            <h2>Track the team's momentum</h2>
+            <h2>Keep your work moving</h2>
           </div>
           <div className="filter-group">
             {["All", "Pending", "Completed"].map((option) => (
