@@ -1,26 +1,43 @@
-# Team Task Manager
+# TaskFlow
 
-A React + Redux team dashboard for managing shared tasks with protected routes, authentication, CRUD operations, filters, and local storage persistence.
+TaskFlow is a simple task management app for keeping daily work organized in one place. It helps you add tasks, update progress, and stay focused on what needs attention next.
+
+## Overview
+
+TaskFlow is built for people who want a clean workspace for tracking tasks without extra complexity. You can create an account, sign in, manage your tasks, and return later to continue where you left off.
 
 ## Features
 
-- Login and register flow with Redux-managed auth state
-- Protected dashboard route using React Router
-- Create, edit, delete, and update task status
-- Task filtering by `All`, `Pending`, and `Completed`
-- User-specific task visibility
-- Local storage persistence for auth and tasks
-- Performance optimizations using `React.memo`, `useCallback`, and `useMemo`
+- Create new tasks with a title, description, status, and due date
+- Edit existing tasks whenever details change
+- Delete tasks you no longer need
+- Mark tasks as `Pending` or `Completed`
+- Filter tasks by status for a cleaner view
+- Keep account and task data saved locally in the browser
 
-## Demo Login
+## Starter Account
 
-- Email: `demo@teamflow.app`
+- Email: `alex@taskflow.app`
 - Password: `password123`
 
-## Run Locally
+You can use the starter account right away or create your own account from the sign-up form.
+
+## Getting Started
+
+### Requirements
+
+- Node.js
+- npm
+
+### Install
 
 ```bash
 npm install
+```
+
+### Start the App
+
+```bash
 npm run dev
 ```
 
@@ -30,14 +47,21 @@ npm run dev
 npm run build
 ```
 
-## Suggested Git Workflow
+## How It Works
 
-1. Initialize a GitHub repository for this folder.
-2. Let each teammate work on a separate branch.
-3. Open pull requests for every feature branch.
-4. Review at least one teammate PR before merging.
-5. Keep commits small and meaningful to reach the rubric target.
+- Sign in with the starter account or register a new one
+- Add tasks from the main workspace
+- Use the status buttons to keep progress up to date
+- Edit or delete tasks whenever needed
+- Filter your list to focus on pending or completed work
 
-## Deployment
+## Data Storage
 
-This project is ready to deploy on Vercel or Netlify as a standard Vite app.
+TaskFlow stores account and task information in local browser storage. This means your data stays available on the same device and browser, even after refreshing the page.
+
+## Tech Stack
+
+- React
+- Redux Toolkit
+- React Router
+- Vite
