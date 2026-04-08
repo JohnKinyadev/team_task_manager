@@ -1,19 +1,14 @@
 import { useCallback, useMemo, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
 import TaskForm from "./TaskForm";
 import TaskList from "./TaskList";
-import {
-  addTask,
-  deleteTask,
-  selectTasks,
-  updateTask,
-} from "../store/slices/tasksSlice";
-import { selectCurrentUser } from "../store/slices/authSlice";
 
-function TaskDashboard() {
-  const dispatch = useDispatch();
-  const currentUser = useSelector(selectCurrentUser);
-  const tasks = useSelector(selectTasks);
+function TaskDashboard({
+  currentUser,
+  tasks,
+  onCreateTask,
+  onDeleteTask,
+  onUpdateTask,
+}) {
   const [filter, setFilter] = useState("All");
   const [editingTaskId, setEditingTaskId] = useState(null);
 
@@ -50,15 +45,13 @@ function TaskDashboard() {
 
   const handleCreateTask = useCallback(
     (taskData) => {
-      dispatch(
-        addTask({
-          ...taskData,
-          ownerId: currentUser.id,
-          ownerName: currentUser.name,
-        }),
-      );
+      onCreateTask({
+        ...taskData,
+        ownerId: currentUser.id,
+        ownerName: currentUser.name,
+      });
     },
-    [currentUser.id, currentUser.name, dispatch],
+    [currentUser.id, currentUser.name, onCreateTask],
   );
 
   const handleUpdateTask = useCallback(
@@ -67,25 +60,20 @@ function TaskDashboard() {
         return;
       }
 
-      dispatch(
-        updateTask({
-          id: editingTaskId,
-          changes: taskData,
-        }),
-      );
+      onUpdateTask(editingTaskId, taskData);
       setEditingTaskId(null);
     },
-    [dispatch, editingTaskId],
+    [editingTaskId, onUpdateTask],
   );
 
   const handleDeleteTask = useCallback(
     (taskId) => {
-      dispatch(deleteTask(taskId));
+      onDeleteTask(taskId);
       if (editingTaskId === taskId) {
         setEditingTaskId(null);
       }
     },
-    [dispatch, editingTaskId],
+    [editingTaskId, onDeleteTask],
   );
 
   const handleEditTask = useCallback((taskId) => {
@@ -94,16 +82,11 @@ function TaskDashboard() {
 
   const handleStatusToggle = useCallback(
     (task) => {
-      dispatch(
-        updateTask({
-          id: task.id,
-          changes: {
-            status: task.status === "Completed" ? "Pending" : "Completed",
-          },
-        }),
-      );
+      onUpdateTask(task.id, {
+        status: task.status === "Completed" ? "Pending" : "Completed",
+      });
     },
-    [dispatch],
+    [onUpdateTask],
   );
 
   const handleCancelEdit = useCallback(() => {

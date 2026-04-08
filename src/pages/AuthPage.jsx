@@ -1,38 +1,26 @@
 import { useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
 import { useLocation, useNavigate } from "react-router-dom";
 import AuthForm from "../components/AuthForm";
-import {
-  clearAuthError,
-  loginUser,
-  registerUser,
-  selectAuthError,
-} from "../store/slices/authSlice";
 
-function AuthPage() {
+function AuthPage({ error, onClearError, onLogin, onRegister }) {
   const [mode, setMode] = useState("login");
-  const dispatch = useDispatch();
   const navigate = useNavigate();
   const location = useLocation();
-  const error = useSelector(selectAuthError);
 
   const redirectTarget = location.state?.from?.pathname || "/dashboard";
 
   const handleModeChange = (nextMode) => {
-    dispatch(clearAuthError());
+    onClearError();
     setMode(nextMode);
   };
 
   const handleSubmit = (values) => {
-    if (mode === "login") {
-      dispatch(loginUser(values));
-    } else {
-      dispatch(registerUser(values));
-    }
-  };
+    const isSuccess =
+      mode === "login" ? onLogin(values) : onRegister(values);
 
-  const handleSuccess = () => {
-    navigate(redirectTarget, { replace: true });
+    if (isSuccess) {
+      navigate(redirectTarget, { replace: true });
+    }
   };
 
   return (
@@ -46,8 +34,8 @@ function AuthPage() {
         </p>
         <div className="hero-points">
           <span>Protected dashboard</span>
-          <span>Redux-powered state</span>
-          <span>Persistent task storage</span>
+          <span>Task CRUD workflow</span>
+          <span>Ready for Redux integration</span>
         </div>
       </section>
 
@@ -56,7 +44,6 @@ function AuthPage() {
         error={error}
         onModeChange={handleModeChange}
         onSubmit={handleSubmit}
-        onSuccess={handleSuccess}
       />
     </main>
   );

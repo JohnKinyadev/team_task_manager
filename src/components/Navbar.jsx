@@ -1,11 +1,6 @@
 import { memo } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { logoutUser, selectCurrentUser } from "../store/slices/authSlice";
 
-const Navbar = memo(function Navbar() {
-  const dispatch = useDispatch();
-  const currentUser = useSelector(selectCurrentUser);
-
+const Navbar = memo(function Navbar({ currentUser, onLogout }) {
   return (
     <header className="navbar">
       <div>
@@ -21,7 +16,7 @@ const Navbar = memo(function Navbar() {
         <button
           type="button"
           className="secondary-button"
-          onClick={() => dispatch(logoutUser())}
+          onClick={onLogout}
         >
           Logout
         </button>
