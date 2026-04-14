@@ -1,6 +1,4 @@
 import { memo, useEffect, useState } from "react";
-import { useSelector } from "react-redux";
-import { selectIsAuthenticated } from "../store/slices/authSlice";
 
 const initialValues = {
   name: "",
@@ -13,17 +11,8 @@ const AuthForm = memo(function AuthForm({
   error,
   onModeChange,
   onSubmit,
-  onSuccess,
 }) {
   const [formValues, setFormValues] = useState(initialValues);
-  const isAuthenticated = useSelector(selectIsAuthenticated);
-
-  useEffect(() => {
-    if (isAuthenticated) {
-      onSuccess();
-      setFormValues(initialValues);
-    }
-  }, [isAuthenticated, onSuccess]);
 
   useEffect(() => {
     setFormValues(initialValues);
@@ -66,7 +55,7 @@ const AuthForm = memo(function AuthForm({
         <p>
           {mode === "login"
             ? "Use the demo account: demo@teamflow.app / password123"
-            : "Your account will be stored locally for this project demo."}
+            : "This branch keeps auth local so Redux can be added separately."}
         </p>
       </div>
 
